@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar Sesion - logo's bookstore{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title text-center">Iniciar Sesion</h2>
+                <hr>
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {{ form.as_p }}
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg mt-3">Entrar</button>
+                    </div>
+                </form>
+                <p class="text-center mt-3">
+                    No tienes cuenta? <a href="{% url 'register' %}">Registrate aqui</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

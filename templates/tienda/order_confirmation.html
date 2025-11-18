@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Pedido Confirmado{% endblock %}
+
+{% block content %}
+<div class="container text-center">
+    {% if orden %}
+        <h1 class="display-4">Gracias por tu compra!</h1>
+        <p class="lead">Tu pedido ha sido procesado exitosamente.</p>
+        <hr>
+        <h4>Numero de Pedido: #{{ orden.id }}</h4>
+        <p>Se enviara a: {{ orden.direccion_envio }}</p>
+        <p>Total Pagado: <strong>${{ orden.total|floatformat:2 }}</strong></p>
+    {% else %}
+        <h1 class="display-4 text-danger">Error</h1>
+        <p class="lead">No se pudo encontrar la confirmacion de tu pedido.</p>
+    {% endif %}
+    
+    <a href="{% url 'index' %}" class="btn btn-primary btn-lg mt-3">Volver a la tienda</a>
+</div>
+{% endblock %}

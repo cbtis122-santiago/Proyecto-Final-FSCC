@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi Cuenta{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title">Mis Datos</h4>
+                <hr>
+                <p>
+                    <strong>Nombre de Usuario:</strong><br> 
+                    {{ user.username }}
+                </p>
+                <p>
+                    <strong>Email:</strong><br> 
+                    {{ user.email }}
+                </p>
+                <p>
+                    <strong>Telefono:</strong><br> 
+                    {{ user.telefono|default:'No especificado' }}
+                </p>
+                <p>
+                    <strong>Direccion Guardada:</strong><br> 
+                    {{ user.direccion|default:'No especificado' }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <h4>Mi Historial de Pedidos</h4>
+        <hr>
+        {% if ordenes %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Pedido #</th>
+                        <th>Fecha</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for orden in ordenes %}
+                    <tr>
+                        <td>{{ orden.id }}</td>
+                        <td>{{ orden.fecha_orden|date:"d/m/Y" }}</td>
+                        <td>${{ orden.total|floatformat:2 }}</td>
+                        <td>{{ orden.estado }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Aun no has realizado ningun pedido.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
